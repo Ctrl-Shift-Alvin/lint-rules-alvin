@@ -457,7 +457,7 @@ export const stylistic: TSESLint.FlatConfig.Config = {
 		],
 		'@stylistic/template-tag-spacing': [
 			'error',
-			'always'
+			'never'
 		],
 		'@stylistic/type-annotation-spacing': [
 			'error',
