@@ -56,7 +56,7 @@ export const importX: TSESLint.FlatConfig.Config = {
 
 		'import-x/consistent-type-specifier-style': [
 			'error',
-			'prefer-inline'
+			'prefer-top-level-if-only-type-imports'
 		],
 		'import-x/dynamic-import-chunkname': 'off',
 		'import-x/export-last': 'off',

@@ -240,7 +240,7 @@ export const stylistic: TSESLint.FlatConfig.Config = {
 		'@stylistic/max-len': [
 			'warn',
 			{
-				code: 120,
+				code: 140,
 				tabWidth: 2,
 				ignoreComments: false,
 				ignoreTrailingComments: false,
