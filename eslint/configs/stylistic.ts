@@ -281,10 +281,14 @@ export const stylistic: TSESLint.FlatConfig.Config = {
 			'error',
 			'always',
 		],
-		'@stylistic/newline-per-chained-call': [
-			'error',
-			{ ignoreChainWithDepth: 2 },
-		],
+
+		/*
+		 * // In favor of custom rule max-chain-per-line
+		 * '@stylistic/newline-per-chained-call': [
+		 * 	'error',
+		 * 	{ ignoreChainWithDepth: 2 },
+		 * ],
+		 */
 		'@stylistic/no-confusing-arrow': [
 			'error',
 			{
