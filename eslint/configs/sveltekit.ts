@@ -12,14 +12,14 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 		files: [
 			'**/*.svelte',
 			'**/*.svelte.ts',
-			'**/*.svelte.js'
+			'**/*.svelte.js',
 		],
 		languageOptions: {
 			parserOptions: {
 				parser: tsEslintParser,
 				projectService: true,
-				extraFileExtensions: [ '.svelte' ]
-			}
+				extraFileExtensions: ['.svelte'],
+			},
 		},
 		rules: {
 
@@ -56,9 +56,9 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 					enforceStylePresent: false,
 					script: [
 						'ts',
-						'js'
-					]
-				}
+						'js',
+					],
+				},
 			],
 			'svelte/button-has-type': 'off',
 			'svelte/no-add-event-listener': 'error',
@@ -93,8 +93,8 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 				'error',
 				{
 					singleline: 'beside',
-					multiline: 'below'
-				}
+					multiline: 'below',
+				},
 			],
 			'svelte/html-closing-bracket-new-line': [
 				'error',
@@ -103,17 +103,17 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 					multiline: 'always',
 					selfClosingTag: {
 						singleline: 'never',
-						multiline: 'always'
-					}
-				}
+						multiline: 'always',
+					},
+				},
 			],
 			'svelte/html-closing-bracket-spacing': [
 				'error',
 				{
 					startTag: 'never',
 					endTag: 'never',
-					selfClosingTag: 'always'
-				}
+					selfClosingTag: 'always',
+				},
 			],
 			'svelte/html-quotes': [
 				'error',
@@ -121,9 +121,9 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 					prefer: 'double',
 					dynamic: {
 						quoted: false,
-						avoidInvalidUnquotedInHTML: false
-					}
-				}
+						avoidInvalidUnquotedInHTML: false,
+					},
+				},
 			],
 			'svelte/html-self-closing': 'error', // leave it on 'default'
 			'indent': 'off', // eslint-disable-line @stylistic/quote-props
@@ -133,15 +133,15 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 				{
 					indent: 'tab',
 					switchCase: 1,
-					alignAttributesVertically: false
-				}
+					alignAttributesVertically: false,
+				},
 			],
 			'svelte/max-attributes-per-line': [
 				'error',
 				{
 					singleline: 1,
-					multiline: 1
-				}
+					multiline: 1,
+				},
 			],
 			'svelte/mustache-spacing': [
 				'error',
@@ -151,9 +151,9 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 					directiveExpressions: 'never',
 					tags: {
 						openingBrace: 'never',
-						closingBrace: 'never'
-					}
-				}
+						closingBrace: 'never',
+					},
+				},
 			],
 			'svelte/no-extra-reactive-curlies': 'error',
 			'svelte/no-restricted-html-elements': 'off', // Allow the user to override
@@ -163,31 +163,31 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 			'svelte/require-event-prefix': 'off',
 			'svelte/shorthand-attribute': [
 				'error',
-				{ prefer: 'always' }
+				{ prefer: 'always' },
 			],
 			'svelte/shorthand-directive': [
 				'off',
-				{ prefer: 'never' }
+				{ prefer: 'never' },
 			],
 			'svelte/sort-attributes': 'error',
 			'svelte/spaced-html-comment': [
 				'error',
-				'always'
+				'always',
 			],
 
 			// Extensions
 			'svelte/no-inner-declarations': [
 				'error',
 				'functions',
-				{ blockScopedFunctions: 'allow' }
+				{ blockScopedFunctions: 'allow' },
 			],
 			'no-trailing-spaces': 'off',
 			'svelte/no-trailing-spaces': [
 				'error',
 				{
 					skipBlankLines: false,
-					ignoreComments: false
-				}
+					ignoreComments: false,
+				},
 			],
 
 			// SvelteKit
@@ -198,17 +198,17 @@ export const sveltekit: TSESLint.FlatConfig.ConfigArray = [
 					ignoreGoto: false,
 					ignoreLinks: false,
 					ignorePushState: false,
-					ignoreReplaceState: false
-				}
+					ignoreReplaceState: false,
+				},
 			],
 			'svelte/valid-prop-names-in-kit-pages': 'error',
 
 			// System
 			'svelte/comment-directive': [
 				'error',
-				{ reportUnusedDisableDirectives: true }
+				{ reportUnusedDisableDirectives: true },
 			],
-			'svelte/system': 'error' // Keep this on!
-		}
-	}
+			'svelte/system': 'error', // Keep this on!
+		},
+	},
 ];

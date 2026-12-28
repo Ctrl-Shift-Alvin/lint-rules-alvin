@@ -7,13 +7,13 @@ import { importX as eslintPluginImportX } from 'eslint-plugin-import-x';
 export const importX: TSESLint.FlatConfig.Config = {
 	name: 'eslint-plugin-import-x',
 	plugins: { 'import-x': eslintPluginImportX },
-	files: [ '**/*.{js,ts}' ],
+	files: ['**/*.{js,ts}'],
 	...eslintPluginImportX.flatConfigs.typescript,
 	settings: {
 		'import-x/resolver': {
 			typescript: true,
-			node: true
-		}
+			node: true,
+		},
 	},
 	rules: {
 		'import-x/export': 'error',
@@ -25,8 +25,8 @@ export const importX: TSESLint.FlatConfig.Config = {
 				devDependencies: true,
 				optionalDependencies: true,
 				peerDependencies: true,
-				bundledDependencies: true
-			}
+				bundledDependencies: true,
+			},
 		],
 		'import-x/no-mutable-exports': 'error',
 		'import-x/no-named-as-default': 'off',
@@ -56,7 +56,7 @@ export const importX: TSESLint.FlatConfig.Config = {
 
 		'import-x/consistent-type-specifier-style': [
 			'error',
-			'prefer-top-level-if-only-type-imports'
+			'prefer-top-level-if-only-type-imports',
 		],
 		'import-x/dynamic-import-chunkname': 'off',
 		'import-x/export-last': 'off',
@@ -67,7 +67,7 @@ export const importX: TSESLint.FlatConfig.Config = {
 		'import-x/max-dependencies': 'off',
 		'import-x/newline-after-import': [
 			'error',
-			{ considerComments: false }
+			{ considerComments: false },
 		],
 		'import-x/no-anonymous-default-export': 'off', // See next rule
 		'import-x/no-default-export': 'error',
@@ -77,10 +77,10 @@ export const importX: TSESLint.FlatConfig.Config = {
 		'import-x/no-namespace': 'off',
 		'import-x/no-unassigned-import': [
 			'error',
-			{ allow: [ '**/*.css' ] }
+			{ allow: ['**/*.css'] },
 		],
 		'import-x/order': 'off',
 		'import-x/prefer-default-export': 'off',
-		'import-x/prefer-namespace-import': 'off'
-	}
+		'import-x/prefer-namespace-import': 'off',
+	},
 };

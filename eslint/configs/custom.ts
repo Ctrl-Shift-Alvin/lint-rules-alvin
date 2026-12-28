@@ -18,40 +18,33 @@ export const custom: TSESLint.FlatConfig.Config = {
 				'max-chain-per-line': maxChainPerLineRule,
 				'multiline-paren-newline': multilineParenNewlineRule,
 				'multiline-array-accessor-newline': multilineArrayAccessorNewlineRule,
-				'destructure-newline': destructureNewlineRule
-			}
-		}
+				'destructure-newline': destructureNewlineRule,
+			},
+		},
 	},
 	rules: {
 		'custom/newline-between-imports': [
 			'error',
-			{ minItems: 2 }
+			{ minItems: 2 },
 		],
 		'custom/jsx-multiline-prop-newline': [
 			'error',
 			{
 				enforceSingleLine: true,
-				allowSingleExpression: true
-			}
+				allowSingleExpression: true,
+			},
 		],
 		'custom/max-chain-per-line': [
 			'error',
 			{
 				maxChain: 2,
-				enforceSingleLine: true
-			}
-		],
-		'custom/multiline-paren-newline': [
-			'error',
-			{
-				singleArgument: true,
-				enforceSingleLine: true
-			}
+				enforceSingleLine: true,
+			},
 		],
 		'custom/multiline-array-accessor-newline': 'error',
 		'custom/destructure-newline': [
 			'error',
-			{ minItems: 2 }
-		]
-	}
+			{ minItems: 2 },
+		],
+	},
 };

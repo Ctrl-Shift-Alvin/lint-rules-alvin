@@ -8,14 +8,12 @@ new RuleTester().run(
 		valid: [
 			'const {    a ,  \nb   } = obj;',
 			'const {    a ,\n  b   } = obj;',
-			'const {    a  } = obj;'
+			'const {    a  } = obj;',
 		],
-		invalid: [
-			{
-				code: 'const  \n{ \n  a,  b } \n  = \nobj;',
-				errors: [ { messageId: 'error' } ],
-				output: 'const  \n{ \n  a,  \nb } \n  = \nobj;'
-			}
-		]
-	}
+		invalid: [{
+			code: 'const  \n{ \n  a,  b } \n  = \nobj;',
+			errors: [{ messageId: 'error' }],
+			output: 'const  \n{ \n  a,  \nb } \n  = \nobj;',
+		}],
+	},
 );

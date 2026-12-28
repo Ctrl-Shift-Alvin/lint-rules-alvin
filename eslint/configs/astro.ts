@@ -24,7 +24,7 @@ export const astro: TSESLint.FlatConfig.ConfigArray = [
 			'astro/prefer-class-list-directive': 'error',
 			'astro/prefer-object-class-list': 'error',
 			'astro/prefer-split-class-list': 'off',
-			'astro/sort-attributes': 'off'
-		}
-	}
+			'astro/sort-attributes': 'off',
+		},
+	},
 ];

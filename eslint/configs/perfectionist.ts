@@ -6,7 +6,6 @@ export const perfectionist: TSESLint.FlatConfig.Config = {
 	plugins: { eslintPluginPerfectionist },
 	...eslintPluginPerfectionist.configs['recommended-natural'],
 	rules: {
-
 		'perfectionist/sort-imports': [
 			'error',
 			{
@@ -21,10 +20,10 @@ export const perfectionist: TSESLint.FlatConfig.Config = {
 				partitionByComment: false,
 				partitionByNewLine: true,
 				newlinesBetween: 'ignore',
-				newlinesInside: 'ignore'
+				newlinesInside: 'ignore',
 
-			}
-		]
+			},
+		],
 
-	}
+	},
 };

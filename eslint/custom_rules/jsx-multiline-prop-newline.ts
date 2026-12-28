@@ -1,7 +1,7 @@
 import {
 	AST_NODE_TYPES,
 	ESLintUtils,
-	TSESTree
+	TSESTree,
 } from '@typescript-eslint/utils';
 
 export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
@@ -9,37 +9,31 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 		type: 'layout',
 		docs: { description: 'Enforces newline consistency for JSX properties.' },
 		fixable: 'code',
-		schema: [
-			{
-				type: 'object',
-				properties: {
-					enforceSingleLine: { type: 'boolean' },
-					allowSingleExpression: { type: 'boolean' }
-				},
-				additionalProperties: false
-			}
-		],
+		schema: [{
+			type: 'object',
+			properties: {
+				enforceSingleLine: { type: 'boolean' },
+				allowSingleExpression: { type: 'boolean' },
+			},
+			additionalProperties: false,
+		}],
 		messages: {
 			collapse: 'This expression should not be surrounded by newlines.',
-			expand: 'This multiline expression should be surrounded by newlines.'
-		}
+			expand: 'This multiline expression should be surrounded by newlines.',
+		},
+		defaultOptions: [{
+			enforceSingleLine: true,
+			allowSingleExpression: true,
+		}],
 	},
-	defaultOptions: [
-		{
-			enforceSingleLine: false,
-			allowSingleExpression: true
-		}
-	],
 	create(context, options) {
-
 		const sourceCode = context.sourceCode;
 		const {
 			enforceSingleLine,
-			allowSingleExpression
+			allowSingleExpression,
 		} = options[0];
 
 		function isMultiline(node: TSESTree.Node): boolean {
-
 			return node
 				.loc
 				.start
@@ -47,17 +41,13 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 				.loc
 				.end
 				.line;
-
 		}
 
 		function isSingleObjectOrArrayExpression(node: TSESTree.Node): boolean {
-
 			return node.type === AST_NODE_TYPES.ObjectExpression || node.type === AST_NODE_TYPES.ArrayExpression;
-
 		}
 
 		function checkContainer(node: TSESTree.JSXExpressionContainer) {
-
 			// Only enforce for JSX props (attributes), not for children
 			/* eslint-disable-next-line
 			@typescript-eslint/no-unnecessary-condition */
@@ -98,7 +88,6 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 			 * collapse surrounding whitespace/newlines regardless of multiline/single-line.
 			 */
 			if (exceptionApplies) {
-
 				if (
 					openBrace
 						.loc
@@ -108,16 +97,14 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: openBrace,
 						messageId: 'collapse',
 						fix: (fixer)=> fixer.removeRange([
 							openBrace.range[1],
-							firstTokenOfExpr.range[0]
-						])
+							firstTokenOfExpr.range[0],
+						]),
 					});
-
 				}
 				if (
 					lastTokenOfExpr
@@ -128,23 +115,19 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: closeBrace,
 						messageId: 'collapse',
 						fix: (fixer)=> fixer.removeRange([
 							lastTokenOfExpr.range[1],
-							closeBrace.range[0]
-						])
+							closeBrace.range[0],
+						]),
 					});
-
 				}
 				return;
-
 			}
 
 			if (exprIsMultiline) {
-
 				// Require newlines after '{' and before '}' for multiline expressions
 				if (
 					openBrace
@@ -155,16 +138,14 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: openBrace,
 						messageId: 'expand',
 						fix: (fixer)=> fixer.insertTextAfter(
 							openBrace,
-							'\n'
-						)
+							'\n',
+						),
 					});
-
 				}
 				if (
 					lastTokenOfExpr
@@ -175,24 +156,20 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: closeBrace,
 						messageId: 'expand',
 						fix: (fixer)=> fixer.insertTextBefore(
 							closeBrace,
-							'\n'
-						)
+							'\n',
+						),
 					});
-
 				}
 				return;
-
 			}
 
 			// Single-line expression: optionally enforce collapse (no surrounding newlines)
 			if (enforceSingleLine) {
-
 				if (
 					openBrace
 						.loc
@@ -202,16 +179,14 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: openBrace,
 						messageId: 'collapse',
 						fix: (fixer)=> fixer.removeRange([
 							openBrace.range[1],
-							firstTokenOfExpr.range[0]
-						])
+							firstTokenOfExpr.range[0],
+						]),
 					});
-
 				}
 				if (
 					lastTokenOfExpr
@@ -222,23 +197,18 @@ export const jsxMultilinePropNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: closeBrace,
 						messageId: 'collapse',
 						fix: (fixer)=> fixer.removeRange([
 							lastTokenOfExpr.range[1],
-							closeBrace.range[0]
-						])
+							closeBrace.range[0],
+						]),
 					});
-
 				}
-
 			}
-
 		}
 
 		return { JSXExpressionContainer: checkContainer };
-
-	}
+	},
 });

@@ -1,7 +1,9 @@
 import path from 'node:path';
-import { includeIgnoreFile } from '@eslint/compat';
+import {
+	includeIgnoreFile,
+	globalIgnores,
+} from 'eslint/config';
 import eslintJs from '@eslint/js';
-import { globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import { TSESLint } from '@typescript-eslint/utils';
 
@@ -13,12 +15,12 @@ export const base: TSESLint.FlatConfig.ConfigArray = [
 	includeIgnoreFile(
 		path.join(
 			process.cwd(),
-			'.gitignore'
-		)
+			'.gitignore',
+		),
 	),
 	globalIgnores([
 		'eslint.config.js',
-		'eslint.config.ts'
+		'eslint.config.ts',
 	]),
 	{
 		name: 'base/env',
@@ -28,9 +30,9 @@ export const base: TSESLint.FlatConfig.ConfigArray = [
 			globals: {
 				...globals.browser,
 				...globals.nodeBuiltin,
-				...globals.serviceworker
-			}
-		}
+				...globals.serviceworker,
+			},
+		},
 	},
-	eslintJs.configs.recommended
+	eslintJs.configs.recommended,
 ];

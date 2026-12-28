@@ -2,7 +2,7 @@ import {
 	AST_NODE_TYPES,
 	ESLintUtils,
 	TSESLint,
-	TSESTree
+	TSESTree,
 } from '@typescript-eslint/utils';
 
 export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
@@ -10,44 +10,38 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 		type: 'layout',
 		docs: { description: 'Require newlines inside parentheses that are multiline' },
 		fixable: 'whitespace',
-		schema: [
-			{
-				type: 'object',
-				properties: {
-					singleArgument: { type: 'boolean' },
-					enforceSingleLine: { type: 'boolean' }
-				},
-				additionalProperties: false
-			}
-		],
+		schema: [{
+			type: 'object',
+			properties: {
+				singleArgument: { type: 'boolean' },
+				enforceSingleLine: { type: 'boolean' },
+			},
+			additionalProperties: false,
+		}],
 		messages: {
 			expandAfter: 'Expected a newline after \'(\'.',
 			expandBefore: 'Expected a newline before \')\'.',
 			collapseAfter: 'Unexpected newline after \'(\'.',
 			collapseBefore: 'Unexpected newline before \')\'.',
 			collapseAfterSingleArgument: 'Unexpected newline after \'(\' for single object/array argument.',
-			collapseBeforeSingleArgument: 'Unexpected newline before \')\' for single object/array argument.'
-		}
-	},
-	defaultOptions: [
-		{
+			collapseBeforeSingleArgument: 'Unexpected newline before \')\' for single object/array argument.',
+		},
+		defaultOptions: [{
 			singleArgument: false,
-			enforceSingleLine: false
-		}
-	],
+			enforceSingleLine: false,
+		}],
+	},
 	create(context, options) {
-
 		const sourceCode = context.sourceCode;
 		const {
 			singleArgument,
-			enforceSingleLine
+			enforceSingleLine,
 		} = options[0];
 
 		function collapseWhitespacePreservingEdges(start: number, end: number) {
-
 			const between = sourceCode.text.slice(
 				start,
-				end
+				end,
 			);
 
 			if (!(/[\r\n]/u).test(between))
@@ -62,32 +56,26 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 			const trailing = trailingMatch?.[0] ?? '';
 
 			return `${leading}${trailing}`;
-
 		}
 
 		function checkCall(
-			node: TSESTree.CallExpression | TSESTree.NewExpression
+			node: TSESTree.CallExpression | TSESTree.NewExpression,
 		): TSESLint.RuleFunction<TSESTree.Expression> | undefined {
-
 			const callee = node.callee;
 
 			const openParen = sourceCode.getTokenAfter(
 				callee,
-				{ filter: (t)=> t.value === '(' }
+				{ filter: (t)=> t.value === '(' },
 			);
 
 			if (!openParen) { // e.g. `new Date`
-
 				return;
-
 			}
 
 			const closeParen = sourceCode.getLastToken(node);
 
 			if (closeParen?.value !== ')') {
-
 				return;
-
 			}
 
 			// If the parentheses are on the same line, this rule doesn't apply.
@@ -100,21 +88,17 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 					.end
 					.line
 			) {
-
 				return;
-
 			}
 
 			// Handle the singleArgument exception
 			if (singleArgument && node.arguments.length === 1) {
-
 				const arg = node.arguments[0];
 				const isObjectOrArray
 					= arg.type === AST_NODE_TYPES.ObjectExpression
 						|| arg.type === AST_NODE_TYPES.ArrayExpression;
 
 				if (isObjectOrArray) {
-
 					const firstTokenOfArg = sourceCode.getFirstToken(arg);
 					if (!firstTokenOfArg)
 						return;
@@ -127,17 +111,15 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 							.start
 							.line
 					) {
-
 						context.report({
 							node: openParen,
 							messageId: 'collapseAfterSingleArgument',
 							fix(fixer) {
-
 								const start = openParen.range[1];
 								const end = firstTokenOfArg.range[0];
 								const replacement = collapseWhitespacePreservingEdges(
 									start,
-									end
+									end,
 								);
 
 								if (replacement === null)
@@ -146,14 +128,12 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 								return fixer.replaceTextRange(
 									[
 										start,
-										end
+										end,
 									],
-									replacement
+									replacement,
 								);
-
-							}
+							},
 						});
-
 					}
 
 					const lastTokenOfArg = sourceCode.getLastToken(arg);
@@ -168,17 +148,15 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 							.start
 							.line
 					) {
-
 						context.report({
 							node: closeParen,
 							messageId: 'collapseBeforeSingleArgument',
 							fix(fixer) {
-
 								const start = lastTokenOfArg.range[1];
 								const end = closeParen.range[0];
 								const replacement = collapseWhitespacePreservingEdges(
 									start,
-									end
+									end,
 								);
 
 								if (replacement === null)
@@ -187,20 +165,16 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 								return fixer.replaceTextRange(
 									[
 										start,
-										end
+										end,
 									],
-									replacement
+									replacement,
 								);
-
-							}
+							},
 						});
-
 					}
 
 					return; // End processing for this node
-
 				}
-
 			}
 
 			// Determine if the content inside the parentheses is single-line
@@ -213,18 +187,14 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 			@typescript-eslint/no-unnecessary-condition,
 			@typescript-eslint/strict-boolean-expressions */
 			if (firstArg) {
-
 				firstTokenOfFirstArg = sourceCode.getFirstToken(firstArg);
-
 			}
 
 			/* eslint-disable-next-line
 			@typescript-eslint/no-unnecessary-condition,
 			@typescript-eslint/strict-boolean-expressions */
 			if (lastArg) {
-
 				lastTokenOfLastArg = sourceCode.getLastToken(lastArg);
-
 			}
 			const contentIsSingleLine = node.arguments.length === 0
 				? true
@@ -235,11 +205,10 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.line === lastTokenOfLastArg
 						?.loc
 						.end
-						.line
+						.line,
 				);
 
 			if (enforceSingleLine && contentIsSingleLine) {
-
 				// Collapse newline after '('
 				const afterStart = openParen.range[1];
 				const afterEnd = node.arguments.length === 0
@@ -260,29 +229,25 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.line;
 				const hasNewlineAfter = openEndLine < firstInnerStartLine;
 				if (hasNewlineAfter) {
-
 					context.report({
 						node: openParen,
 						messageId: 'collapseAfter',
 						fix(fixer) {
-
 							const replacement = collapseWhitespacePreservingEdges(
 								afterStart,
-								afterEnd
+								afterEnd,
 							);
 							if (replacement === null)
 								return null;
 							return fixer.replaceTextRange(
 								[
 									afterStart,
-									afterEnd
+									afterEnd,
 								],
-								replacement
+								replacement,
 							);
-
-						}
+						},
 					});
-
 				}
 
 				// Collapse newline before ')'
@@ -308,33 +273,28 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 					.line;
 				const hasNewlineBefore = refLine < closeStartLine;
 				if (hasNewlineBefore) {
-
 					context.report({
 						node: closeParen,
 						messageId: 'collapseBefore',
 						fix(fixer) {
-
 							const replacement = collapseWhitespacePreservingEdges(
 								beforeStart,
-								beforeEnd
+								beforeEnd,
 							);
 							if (replacement === null)
 								return null;
 							return fixer.replaceTextRange(
 								[
 									beforeStart,
-									beforeEnd
+									beforeEnd,
 								],
-								replacement
+								replacement,
 							);
-
-						}
+						},
 					});
-
 				}
 
 				return;
-
 			}
 
 			// Check for a newline after the opening parenthesis.
@@ -342,7 +302,6 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 			@typescript-eslint/no-unnecessary-condition,
 			@typescript-eslint/strict-boolean-expressions */
 			if (firstArg) {
-
 				if (
 					openParen
 						.loc
@@ -352,18 +311,15 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: openParen,
 						messageId: 'expandAfter',
 						fix: (fixer)=> fixer.insertTextAfter(
 							openParen,
-							'\n'
-						)
+							'\n',
+						),
 					});
-
 				}
-
 			}
 
 			// Check for a newline before the closing parenthesis.
@@ -371,7 +327,6 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 			@typescript-eslint/no-unnecessary-condition,
 			@typescript-eslint/strict-boolean-expressions */
 			if (lastArg) {
-
 				if (
 					lastTokenOfLastArg
 						?.loc
@@ -381,20 +336,16 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					context.report({
 						node: closeParen,
 						messageId: 'expandBefore',
 						fix: (fixer)=> fixer.insertTextBefore(
 							closeParen,
-							'\n'
-						)
+							'\n',
+						),
 					});
-
 				}
-
 			}
-
 		}
 
 		function checkGeneric(
@@ -407,23 +358,18 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 				| TSESTree.UpdateExpression
 				| TSESTree.ArrowFunctionExpression
 				| TSESTree.AwaitExpression
-				| TSESTree.YieldExpression
+				| TSESTree.YieldExpression,
 		): TSESLint.RuleFunction<TSESTree.Expression> | undefined {
-
 			if (
 				(node.parent.type === AST_NODE_TYPES.CallExpression || node.parent.type === AST_NODE_TYPES.NewExpression)
 				&& node.parent.callee === node
 			) {
-
 				return;
-
 			}
 
 			const openParen = sourceCode.getTokenBefore(node);
 			if (openParen?.value !== '(') {
-
 				return;
-
 			}
 
 			// Find matching closing paren
@@ -431,21 +377,15 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 			let closeParen: TSESTree.Token | null = null;
 			const tokensAfter = sourceCode.getTokensAfter(openParen);
 			for (const token of tokensAfter) {
-
 				if (token.value === '(')
 					parenLevel++;
 				else if (token.value === ')') {
-
 					parenLevel--;
 					if (parenLevel === 0) {
-
 						closeParen = token;
 						break;
-
 					}
-
 				}
-
 			}
 
 			if (!closeParen)
@@ -453,9 +393,7 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 
 			const maybeLastTokenOfNode = sourceCode.getLastToken(node);
 			if (!maybeLastTokenOfNode || sourceCode.getTokenAfter(maybeLastTokenOfNode) !== closeParen) {
-
 				return;
-
 			}
 
 			if (
@@ -467,9 +405,7 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 					.end
 					.line
 			) {
-
 				return;
-
 			}
 
 			const firstTokenOfNode = sourceCode.getFirstToken(node);
@@ -482,11 +418,10 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 					.line === lastTokenOfNode
 					?.loc
 					.end
-					.line
+					.line,
 			);
 
 			if (enforceSingleLine && contentIsSingleLine && firstTokenOfNode && lastTokenOfNode) {
-
 				// Collapse newline after '('
 				if (
 					openParen
@@ -497,31 +432,27 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					const start = openParen.range[1];
 					const end = firstTokenOfNode.range[0];
 					context.report({
 						node: openParen,
 						messageId: 'collapseAfter',
 						fix(fixer) {
-
 							const replacement = collapseWhitespacePreservingEdges(
 								start,
-								end
+								end,
 							);
 							if (replacement === null)
 								return null;
 							return fixer.replaceTextRange(
 								[
 									start,
-									end
+									end,
 								],
-								replacement
+								replacement,
 							);
-
-						}
+						},
 					});
-
 				}
 
 				// Collapse newline before ')'
@@ -534,35 +465,30 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 						.start
 						.line
 				) {
-
 					const start = lastTokenOfNode.range[1];
 					const end = closeParen.range[0];
 					context.report({
 						node: closeParen,
 						messageId: 'collapseBefore',
 						fix(fixer) {
-
 							const replacement = collapseWhitespacePreservingEdges(
 								start,
-								end
+								end,
 							);
 							if (replacement === null)
 								return null;
 							return fixer.replaceTextRange(
 								[
 									start,
-									end
+									end,
 								],
-								replacement
+								replacement,
 							);
-
-						}
+						},
 					});
-
 				}
 
 				return;
-
 			}
 
 			if (
@@ -574,16 +500,14 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 					.start
 					.line
 			) {
-
 				context.report({
 					node: openParen,
 					messageId: 'expandAfter',
 					fix: (fixer)=> fixer.insertTextAfter(
 						openParen,
-						'\n'
-					)
+						'\n',
+					),
 				});
-
 			}
 
 			if (
@@ -595,18 +519,15 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 					.start
 					.line
 			) {
-
 				context.report({
 					node: closeParen,
 					messageId: 'expandBefore',
 					fix: (fixer)=> fixer.insertTextBefore(
 						closeParen,
-						'\n'
-					)
+						'\n',
+					),
 				});
-
 			}
-
 		}
 
 		return {
@@ -621,8 +542,7 @@ export const multilineParenNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
 			UpdateExpression: checkGeneric,
 			ArrowFunctionExpression: checkGeneric,
 			AwaitExpression: checkGeneric,
-			YieldExpression: checkGeneric
+			YieldExpression: checkGeneric,
 		};
-
-	}
+	},
 });

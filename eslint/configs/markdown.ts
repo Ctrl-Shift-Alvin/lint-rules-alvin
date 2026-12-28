@@ -7,5 +7,5 @@ import eslintPluginMarkdown from '@eslint/markdown';
 export const markdown: TSESLint.FlatConfig.Config = {
 	...eslintPluginMarkdown.configs.recommended[0],
 	name: 'eslint-plugin-markdown',
-	files: [ '**/*.md' ]
+	files: ['**/*.md'],
 };

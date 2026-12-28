@@ -7,14 +7,12 @@ new RuleTester().run(
 	{
 		valid: [
 			'import { a,\n b } from \'./mod\';',
-			'import { a,\n b,\n c } from \'./mod\';'
+			'import { a,\n b,\n c } from \'./mod\';',
 		],
-		invalid: [
-			{
-				code: 'import { a, b } from \'./mod\';',
-				errors: [ { messageId: 'error' } ],
-				output: 'import { a, \nb } from \'./mod\';'
-			}
-		]
-	}
+		invalid: [{
+			code: 'import { a, b } from \'./mod\';',
+			errors: [{ messageId: 'error' }],
+			output: 'import { a, \nb } from \'./mod\';',
+		}],
+	},
 );

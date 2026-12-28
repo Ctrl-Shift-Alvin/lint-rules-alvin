@@ -6,9 +6,9 @@ import eslintPluginReactHooks from 'eslint-plugin-react-hooks';
  */
 export const reactHooks: TSESLint.FlatConfig.Config = {
 	name: 'eslint-plugin-react-hooks',
-	files: [ '**/*.{jsx,tsx}' ],
+	files: ['**/*.{jsx,tsx}'],
 	...eslintPluginReactHooks
 		.configs
 		.flat
-		.recommended
+		.recommended,
 };

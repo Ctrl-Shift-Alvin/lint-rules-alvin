@@ -23,10 +23,10 @@ export const sveltekitPreset = defineConfig(
 	custom as Linter.Config,
 	{
 		name: 'sveltekit-override',
-		files: [ '**/*.svelte' ],
+		files: ['**/*.svelte'],
 		rules: {
 			'import-x/unambiguous': 'off',
-			'import-x/no-mutable-exports': 'off'
-		}
-	}
+			'import-x/no-mutable-exports': 'off',
+		},
+	},
 );

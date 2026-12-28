@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import {
 	defineConfig,
-	globalIgnores
+	globalIgnores,
 } from 'eslint/config';
 import { importX as eslintPluginImportX } from 'eslint-plugin-import-x';
 import { base } from '../configs/base';
@@ -18,13 +18,13 @@ import { perfectionist } from '../configs/perfectionist';
  * The `ESLint` Astro/React config with typescript.
  */
 export const astroReactPreset = defineConfig(
-	globalIgnores([ '**/*.astro/*.ts' ]), // Crucial to drastically improve performance!
+	globalIgnores(['**/*.astro/*.ts']), // Crucial to drastically improve performance!
 	base as any,
 	astro as any,
 	typescript as any,
 	{
 		...eslintPluginImportX.configs['flat/react'],
-		...importX
+		...importX,
 	} as any,
 	reactHooks as any,
 	stylistic as any,
@@ -32,11 +32,11 @@ export const astroReactPreset = defineConfig(
 	custom as any,
 	{
 		name: 'eslint-plugin-astro-stylistic-override',
-		files: [ '**/*.astro' ],
+		files: ['**/*.astro'],
 		rules: {
 			'@stylistic/jsx-one-expression-per-line': 'off',
 			'@stylistic/jsx-curly-brace-presence': 'off',
-			'import-x/unambiguous': 'off'
-		}
-	}
+			'import-x/unambiguous': 'off',
+		},
+	},
 );

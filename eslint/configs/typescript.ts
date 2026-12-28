@@ -13,30 +13,30 @@ export const typescript: TSESLint.FlatConfig.Config = {
 		'**/*.ts',
 		'**/*.tsx',
 		'**/*.mts',
-		'**/*.cts'
+		'**/*.cts',
 	],
 	// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
 	...eslintTs.configs['flat/base'] as TSESLint.FlatConfig.Config,
 	languageOptions: {
 		parser: eslintTsParser,
 		parserOptions: { projectService: true },
-		sourceType: 'module'
+		sourceType: 'module',
 	},
 	rules: {
 		'@typescript-eslint/array-type': [
 			'error',
 			{
 				default: 'array',
-				readonly: 'array'
-			}
+				readonly: 'array',
+			},
 		],
 		'@typescript-eslint/class-literal-property-style': [
 			'error',
-			'fields'
+			'fields',
 		],
 		'@typescript-eslint/consistent-indexed-object-style': [
 			'error',
-			'record'
+			'record',
 		],
 		'@typescript-eslint/consistent-type-exports': 'error',
 		'@typescript-eslint/consistent-type-imports': 'off', // Prefer import/ rule over this
@@ -45,8 +45,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 			{
 				assertionStyle: 'as',
 				arrayLiteralTypeAssertions: 'allow',
-				objectLiteralTypeAssertions: 'allow'
-			}
+				objectLiteralTypeAssertions: 'allow',
+			},
 		],
 		'dot-notation': 'off',
 		'@typescript-eslint/dot-notation': [
@@ -54,8 +54,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 			{
 				allowPrivateClassPropertyAccess: false,
 				allowProtectedClassPropertyAccess: false,
-				allowIndexSignaturePropertyAccess: false
-			}
+				allowIndexSignaturePropertyAccess: false,
+			},
 		],
 		'@typescript-eslint/explicit-function-return-type': 'off',
 		'max-params': 'off',
@@ -63,8 +63,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 			'warn',
 			{
 				max: 3,
-				countVoidThis: false
-			}
+				countVoidThis: false,
+			},
 		],
 		'@typescript-eslint/member-ordering': [
 			'error',
@@ -238,14 +238,14 @@ export const typescript: TSESLint.FlatConfig.Config = {
 
 						'decorated-method',
 
-						'method'
-					]
-				}
-			}
+						'method',
+					],
+				},
+			},
 		],
 		'@typescript-eslint/method-signature-style': [
 			'error',
-			'property'
+			'property',
 		],
 		'@typescript-eslint/naming-convention': [
 			'error',
@@ -255,10 +255,10 @@ export const typescript: TSESLint.FlatConfig.Config = {
 					'camelCase',
 					'PascalCase',
 					'UPPER_CASE',
-					'snake_case'
+					'snake_case',
 				],
 				leadingUnderscore: 'forbid',
-				trailingUnderscore: 'forbid'
+				trailingUnderscore: 'forbid',
 			},
 			{
 				selector: 'memberLike', // classicAccessor, autoAccessor, enumMember, method, parameterProperty, property
@@ -266,10 +266,10 @@ export const typescript: TSESLint.FlatConfig.Config = {
 					'camelCase',
 					'PascalCase',
 					'UPPER_CASE',
-					'snake_case'
+					'snake_case',
 				],
 				leadingUnderscore: 'forbid',
-				trailingUnderscore: 'forbid'
+				trailingUnderscore: 'forbid',
 			},
 			{
 				selector: 'accessor', // classicAccessor, autoAccessor
@@ -277,57 +277,57 @@ export const typescript: TSESLint.FlatConfig.Config = {
 					'camelCase',
 					'PascalCase',
 					'UPPER_CASE',
-					'snake_case'
+					'snake_case',
 				],
 				leadingUnderscore: 'forbid',
-				trailingUnderscore: 'forbid'
+				trailingUnderscore: 'forbid',
 			},
 			{
 				selector: 'method', // classMethod, objectLiteralMethod, typeMethod
 				format: [
 					'camelCase',
 					'PascalCase',
-					'snake_case'
+					'snake_case',
 				],
 				leadingUnderscore: 'forbid',
-				trailingUnderscore: 'forbid'
+				trailingUnderscore: 'forbid',
 			},
 			{
 				selector: 'property', // classProperty, objectLiteralProperty, typeProperty
 				format: [
 					'camelCase',
-					'UPPER_CASE'
+					'UPPER_CASE',
 				],
 				leadingUnderscore: 'allow',
-				trailingUnderscore: 'forbid'
+				trailingUnderscore: 'forbid',
 			},
 			{
 				selector: 'typeLike', // class, enum, interface, typeAlias, typeParameter
-				format: [ 'PascalCase' ],
+				format: ['PascalCase'],
 				leadingUnderscore: 'allow',
-				trailingUnderscore: 'allow'
+				trailingUnderscore: 'allow',
 			},
 			{
 				selector: 'variableLike', // function, parameter, variable
 				format: [],
 				leadingUnderscore: 'allow',
-				trailingUnderscore: 'allow'
+				trailingUnderscore: 'allow',
 			},
 			{
 				selector: 'import',
 				format: [
 					'camelCase',
-					'PascalCase'
+					'PascalCase',
 				],
 				leadingUnderscore: 'forbid',
-				trailingUnderscore: 'forbid'
+				trailingUnderscore: 'forbid',
 			},
 			{
 				selector: 'objectLiteralProperty',
 				format: [],
 				leadingUnderscore: 'allow',
-				trailingUnderscore: 'allow'
-			}
+				trailingUnderscore: 'allow',
+			},
 		],
 		'no-array-constructor': 'off',
 		'@typescript-eslint/no-array-constructor': 'error',
@@ -351,8 +351,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 			{
 				checkThenables: false,
 				ignoreIIFE: false,
-				ignoreVoid: true
-			}
+				ignoreVoid: true,
+			},
 		],
 		'@typescript-eslint/no-for-in-array': 'error',
 		'no-implied-eval': 'off',
@@ -361,8 +361,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 			'error',
 			{
 				allowInGenericTypeArguments: true,
-				allowAsThisParameter: false
-			}
+				allowAsThisParameter: false,
+			},
 		],
 		'no-loop-func': 'off',
 		'@typescript-eslint/no-loop-func': 'error',
@@ -370,7 +370,7 @@ export const typescript: TSESLint.FlatConfig.Config = {
 		'@typescript-eslint/no-magic-numbers': 'off',
 		'@typescript-eslint/no-meaningless-void-operator': [
 			'error',
-			{ checkNever: true }
+			{ checkNever: true },
 		],
 		'@typescript-eslint/no-misused-new': 'error',
 		'@typescript-eslint/no-misused-promises': [
@@ -378,8 +378,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 			{
 				checksConditionals: true,
 				checksVoidReturn: true,
-				checksSpreads: true
-			}
+				checksSpreads: true,
+			},
 		],
 		'@typescript-eslint/no-misused-spread': 'error',
 		'@typescript-eslint/no-mixed-enums': 'error',
@@ -387,8 +387,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 			'error',
 			{
 				allowDeclarations: false,
-				allowDefinitionFiles: true
-			}
+				allowDefinitionFiles: true,
+			},
 		],
 		'no-shadow': 'off',
 		'@typescript-eslint/no-shadow': [
@@ -398,8 +398,8 @@ export const typescript: TSESLint.FlatConfig.Config = {
 				hoist: 'functions',
 				ignoreOnInitialization: false,
 				ignoreTypeValueShadow: true,
-				ignoreFunctionTypeParameterNameValueShadow: false
-			}
+				ignoreFunctionTypeParameterNameValueShadow: false,
+			},
 		],
 		'@typescript-eslint/no-unnecessary-boolean-literal-compare': 'error',
 		'@typescript-eslint/no-unnecessary-condition': 'error',
@@ -419,7 +419,7 @@ export const typescript: TSESLint.FlatConfig.Config = {
 		'@typescript-eslint/no-unsafe-function-type': 'error',
 		'@typescript-eslint/no-unsafe-member-access': [
 			'warn',
-			{ allowOptionalChaining: false }
+			{ allowOptionalChaining: false },
 		],
 		'@typescript-eslint/no-unsafe-return': 'error',
 		'@typescript-eslint/no-unsafe-type-assertion': 'warn',
@@ -464,7 +464,7 @@ export const typescript: TSESLint.FlatConfig.Config = {
 		'@typescript-eslint/restrict-template-expressions': 'warn',
 		'@typescript-eslint/return-await': [
 			'error',
-			'always'
+			'always',
 		],
 		'@typescript-eslint/sort-type-constituents': 'off', // Deprecated in favor of perfectionist/sort-intersection-types, etc.
 		'@typescript-eslint/strict-boolean-expressions': [
@@ -477,39 +477,39 @@ export const typescript: TSESLint.FlatConfig.Config = {
 				allowNullableObject: true,
 				allowNullableString: true,
 				allowNumber: false,
-				allowString: false
+				allowString: false,
 
 				// allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing: false,
-			}
+			},
 		],
 		'@typescript-eslint/switch-exhaustiveness-check': [
 			'error',
 			{
 				allowDefaultCaseForExhaustiveSwitch: true,
 				considerDefaultExhaustiveForUnions: false,
-				requireDefaultForNonUnion: false
-			}
+				requireDefaultForNonUnion: false,
+			},
 		],
 		'@typescript-eslint/triple-slash-reference': [
 			'error',
 			{
 				lib: 'never',
 				path: 'never',
-				types: 'never'
-			}
+				types: 'never',
+			},
 		],
 		'@typescript-eslint/unbound-method': 'error',
 		'@typescript-eslint/unified-signatures': [
 			'error',
 			{
 				ignoreDifferentlyNamedParameters: true,
-				ignoreOverloadsWithDifferentJSDoc: true
-			}
+				ignoreOverloadsWithDifferentJSDoc: true,
+			},
 		],
 		'@typescript-eslint/use-unknown-in-catch-callback-variable': 'off',
 
 		// Other base ESLint overrides
-		'no-undef': 'off'
+		'no-undef': 'off',
 
-	}
+	},
 };

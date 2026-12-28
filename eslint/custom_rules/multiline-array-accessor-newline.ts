@@ -1,6 +1,6 @@
 import {
 	ESLintUtils,
-	TSESTree
+	TSESTree,
 } from '@typescript-eslint/utils';
 
 export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.withoutDocs({
@@ -12,33 +12,27 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 		messages: {
 			expandAfter: 'Expected a newline after \'\'',
 			expandBefore: 'Expected a newline before \'\']\'',
-			collapse: 'Array accessor content should be on a single line.'
-		}
+			collapse: 'Array accessor content should be on a single line.',
+		},
+		defaultOptions: [],
 	},
-	defaultOptions: [],
 	create(context) {
-
 		const sourceCode = context.sourceCode;
 
 		function checkMemberExpression(node: TSESTree.MemberExpression) {
-
 			const openBracket = sourceCode.getTokenAfter(
 				node.object,
-				{ filter: (t)=> t.value === '[' }
+				{ filter: (t)=> t.value === '[' },
 			);
 
 			if (!openBracket) {
-
 				return;
-
 			}
 
 			const closeBracket = sourceCode.getLastToken(node);
 
 			if (closeBracket?.value !== ']') {
-
 				return;
-
 			}
 
 			// If the brackets are on the same line, this rule doesn't apply.
@@ -51,18 +45,14 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 					.end
 					.line
 			) {
-
 				return;
-
 			}
 
 			const firstTokenOfProperty = sourceCode.getFirstToken(node.property);
 			const lastTokenOfProperty = sourceCode.getLastToken(node.property);
 
 			if (!firstTokenOfProperty || !lastTokenOfProperty) {
-
 				return;
-
 			}
 
 			// Check if property is on a single line
@@ -75,7 +65,6 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 					.end
 					.line
 			) {
-
 				const openBracketOnOwnLine = openBracket
 					.loc
 					.end
@@ -92,30 +81,25 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 					.line;
 
 				if (openBracketOnOwnLine || closeBracketOnOwnLine) {
-
 					/*
 					 * Report separate errors for opening and closing brackets so each
 					 * bracket produces its own message and fix.
 					 */
 					if (openBracketOnOwnLine) {
-
 						context.report({
 							node: openBracket,
 							messageId: 'collapse',
 							fix(fixer) {
-
 								const start = openBracket.range[1];
 								const end = firstTokenOfProperty.range[0];
 								const between = sourceCode.text.slice(
 									start,
-									end
+									end,
 								);
 
 								// No fixer when comments inside
 								if ((/\S/).test(between) && !(/^\s*$/).test(between)) {
-
 									return null;
-
 								}
 
 								// Preserve any spaces that are on the same line as the first token.
@@ -127,35 +111,29 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 								return fixer.replaceTextRange(
 									[
 										start,
-										end
+										end,
 									],
-									preserve
+									preserve,
 								);
-
-							}
+							},
 						});
-
 					}
 
 					if (closeBracketOnOwnLine) {
-
 						context.report({
 							node: closeBracket,
 							messageId: 'collapse',
 							fix(fixer) {
-
 								const start = lastTokenOfProperty.range[1];
 								const end = closeBracket.range[0];
 								const between = sourceCode.text.slice(
 									start,
-									end
+									end,
 								);
 
 								// If there are non-whitespace chars (comments) inside, skip fixing.
 								if ((/\S/).test(between) && !(/^\s*$/).test(between)) {
-
 									return null;
-
 								}
 
 								// Preserve any spaces that are on the same line as the last token.
@@ -163,26 +141,22 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 								const preserve = firstNewline >= 0
 									? between.slice(
 										0,
-										firstNewline
+										firstNewline,
 									)
 									: between;
 
 								return fixer.replaceTextRange(
 									[
 										start,
-										end
+										end,
 									],
-									preserve
+									preserve,
 								);
-
-							}
+							},
 						});
-
 					}
-
 				}
 				return;
-
 			}
 
 			// Check for a newline after the opening bracket.
@@ -195,16 +169,14 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 					.start
 					.line
 			) {
-
 				context.report({
 					node: openBracket,
 					messageId: 'expandAfter',
 					fix: (fixer)=> fixer.insertTextAfter(
 						openBracket,
-						'\n'
-					)
+						'\n',
+					),
 				});
-
 			}
 
 			// Check for a newline before the closing bracket.
@@ -217,33 +189,25 @@ export const multilineArrayAccessorNewlineRule = ESLintUtils.RuleCreator.without
 					.start
 					.line
 			) {
-
 				context.report({
 					node: closeBracket,
 					messageId: 'expandBefore',
 					fix: (fixer)=> fixer.insertTextBefore(
 						closeBracket,
-						'\n'
-					)
+						'\n',
+					),
 				});
-
 			}
-
 		}
 
 		return {
 			MemberExpression(node) {
-
 				if (!node.computed) {
-
 					return;
-
 				}
 
 				checkMemberExpression(node);
-
-			}
+			},
 		};
-
-	}
+	},
 });

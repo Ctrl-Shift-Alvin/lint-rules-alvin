@@ -20,58 +20,46 @@ new RuleTester().run(
 			// `maxChain: 3, enforceSingleLine: true`
 			{
 				code: 'obj  .a ',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				]
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 			},
 			{
 				code: 'obj . a  .b',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				]
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 			},
 			{
 				code: 'obj .a .b ().  c',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				]
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 			},
 			{
 				code: 'obj  \n  \n\n.a()   \n .b \n.c \n  .d()',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				]
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 			},
 			{
 				code: 'obj\n\n\n.a()!\n.b\n\n.c()\n.d',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				]
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 			}, // TS Case, `!` non-null assertion can be tricky
 			{
 				code: 'obj.a( \n\n(i) => i.a( \n(j) \n=> j.b( (\nk\n\n) => k.c() ) ) )',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				]
-			} // Nested calls should be valid
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
+			}, // Nested calls should be valid
 
 		],
 		invalid: [
@@ -81,158 +69,138 @@ new RuleTester().run(
 				errors: [
 					{ messageId: 'expand' },
 					{ messageId: 'expand' },
-					{ messageId: 'expand' }
+					{ messageId: 'expand' },
 				],
-				output: 'obj  \n.a \n.b  \n.c'
+				output: 'obj  \n.a \n.b  \n.c',
 			},
 			{
 				code: 'obj   \n\n\n.a  .b()\n\n  .  c',
-				errors: [ { messageId: 'expand' } ],
-				output: 'obj   \n\n\n.a  \n.b()\n\n  .  c'
+				errors: [{ messageId: 'expand' }],
+				output: 'obj   \n\n\n.a  \n.b()\n\n  .  c',
 			},
 			{
 				code: 'obj!\n \n\n  .a!   .b() \n   \n.c',
-				errors: [ { messageId: 'expand' } ],
-				output: 'obj!\n \n\n  .a!   \n.b() \n   \n.c'
+				errors: [{ messageId: 'expand' }],
+				output: 'obj!\n \n\n  .a!   \n.b() \n   \n.c',
 			},
 
 			// `maxChain: 2, enforceSingleLine: true`
 			{
 				code: 'obj   .   a ()\n\n\n   \n .b',
-				errors: [ { messageId: 'collapse' } ],
-				options: [
-					{
-						maxChain: 2,
-						enforceSingleLine: true
-					}
-				],
-				output: 'obj   .   a () .b'
+				errors: [{ messageId: 'collapse' }],
+				options: [{
+					maxChain: 2,
+					enforceSingleLine: true,
+				}],
+				output: 'obj   .   a () .b',
 			},
 			{
 				code: 'obj\n    \n .a()!\n \n   \n\n.b',
-				options: [
-					{
-						maxChain: 2,
-						enforceSingleLine: true
-					}
-				],
+				options: [{
+					maxChain: 2,
+					enforceSingleLine: true,
+				}],
 				errors: [
 					{ messageId: 'collapse' },
-					{ messageId: 'collapse' }
+					{ messageId: 'collapse' },
 				],
-				output: 'obj .a()!.b'
+				output: 'obj .a()!.b',
 			},
 			{
 				code: 'obj   . a . b   . c  ',
-				options: [
-					{
-						maxChain: 2,
-						enforceSingleLine: true
-					}
-				],
+				options: [{
+					maxChain: 2,
+					enforceSingleLine: true,
+				}],
 				errors: [
 					{ messageId: 'expand' },
 					{ messageId: 'expand' },
-					{ messageId: 'expand' }
+					{ messageId: 'expand' },
 				],
-				output: 'obj   \n. a \n. b   \n. c  '
+				output: 'obj   \n. a \n. b   \n. c  ',
 			},
 			{
 				code: 'obj \n\n  \n  .a   . b ()   \n   \n  .c',
-				options: [
-					{
-						maxChain: 2,
-						enforceSingleLine: true
-					}
-				],
-				errors: [ { messageId: 'expand' } ],
-				output: 'obj \n\n  \n  .a   \n. b ()   \n   \n  .c'
+				options: [{
+					maxChain: 2,
+					enforceSingleLine: true,
+				}],
+				errors: [{ messageId: 'expand' }],
+				output: 'obj \n\n  \n  .a   \n. b ()   \n   \n  .c',
 			},
 			{
 				code: 'obj!\n  \n.a!  . b   ()    \n \n  \n . c',
-				options: [
-					{
-						maxChain: 2,
-						enforceSingleLine: true
-					}
-				],
-				errors: [ { messageId: 'expand' } ],
-				output: 'obj!\n  \n.a!  \n. b   ()    \n \n  \n . c'
+				options: [{
+					maxChain: 2,
+					enforceSingleLine: true,
+				}],
+				errors: [{ messageId: 'expand' }],
+				output: 'obj!\n  \n.a!  \n. b   ()    \n \n  \n . c',
 			},
 
 			// `maxChain: 3, enforceSingleLine: true`
 			{
 				code: 'obj \n   . \n  a \n() . b\n \n\n  .  c ',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				],
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 				errors: [
 					{ messageId: 'collapse' },
-					{ messageId: 'collapse' }
+					{ messageId: 'collapse' },
 				],
-				output: 'obj    . \n  a \n() . b  .  c '
+				output: 'obj    . \n  a \n() . b  .  c ',
 			},
 			{
 				code: ' obj  \n\n  \n  \n .a  ()  !\n \n\n .b  . c()  ',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				],
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 				errors: [
 					{ messageId: 'collapse' },
-					{ messageId: 'collapse' }
+					{ messageId: 'collapse' },
 				],
-				output: ' obj   .a  ()  ! .b  . c()  '
+				output: ' obj   .a  ()  ! .b  . c()  ',
 			},
 			{
 				code: 'obj .\n  a. \n\nb    . c   . d ',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				],
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 				errors: [
 					{ messageId: 'expand' },
 					{ messageId: 'expand' },
 					{ messageId: 'expand' },
-					{ messageId: 'expand' }
+					{ messageId: 'expand' },
 				],
-				output: 'obj \n.\n  a\n. \n\nb    \n. c   \n. d '
+				output: 'obj \n.\n  a\n. \n\nb    \n. c   \n. d ',
 			},
 			{
 				code: 'obj\n.a.b()\n.c.d()',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				],
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 				errors: [
 					{ messageId: 'expand' },
-					{ messageId: 'expand' }
+					{ messageId: 'expand' },
 				],
-				output: 'obj\n.a\n.b()\n.c\n.d()'
+				output: 'obj\n.a\n.b()\n.c\n.d()',
 			},
 			{
 				code: 'obj!\n.a!.b()\n.c!.d()',
-				options: [
-					{
-						maxChain: 3,
-						enforceSingleLine: true
-					}
-				],
+				options: [{
+					maxChain: 3,
+					enforceSingleLine: true,
+				}],
 				errors: [
 					{ messageId: 'expand' },
-					{ messageId: 'expand' }
+					{ messageId: 'expand' },
 				],
-				output: 'obj!\n.a!\n.b()\n.c!\n.d()'
-			}
-		]
-	}
+				output: 'obj!\n.a!\n.b()\n.c!\n.d()',
+			},
+		],
+	},
 );

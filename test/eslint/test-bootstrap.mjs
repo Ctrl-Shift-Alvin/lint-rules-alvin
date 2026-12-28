@@ -7,12 +7,12 @@ import {
 	before as mochaBefore,
 	beforeEach as mochaBeforeEach,
 	describe as mochaDescribe,
-	it as mochaIt
+	it as mochaIt,
 } from 'mocha';
 
 register(
 	'ts-node/esm',
-	pathToFileURL('./')
+	pathToFileURL('./'),
 );
 
 RuleTester.afterAll = mochaAfter;
@@ -25,4 +25,3 @@ RuleTester.describeSkip = mochaDescribe.skip.bind(mochaDescribe);
 RuleTester.it = mochaIt;
 RuleTester.itOnly = mochaIt.only.bind(mochaIt);
 RuleTester.itSkip = mochaIt.skip.bind(mochaIt);
-
